@@ -7,6 +7,6 @@ Just add a line to the code block below.
 Order doesn't matter. See full details [here](https://github.com/yaml/libyaml/blob/run-test-suite/ReadMe.md).
 
 ```
-libyaml commit.......................... yaml-test-suite data branch commit...... notes...............................
+libyaml commit.......................... yaml-test-suite data branch commit...... notes...................................
 8839f018404dc7a30d72d66591ffa9145e233495 93484a6b4659093538f5114377c0553668e2fd2f 2020/05/27 @ingydotnet Example entry
 ```
