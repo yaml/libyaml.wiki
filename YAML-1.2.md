@@ -2,7 +2,9 @@
 
 From https://yaml.org/spec/1.2.2/ext/changes/
 
-### The next-line \x85, line-separator \u2028 and paragraph-separator \u2029 characters are no longer considered line-break characters. Within scalar values, this means that next-line characters will not be included in the white-space normalization. Using any of these outside scalar values is likely to result in errors during parsing. For a relatively robust solution, try replacing \x85 and \u2028 with \n and \u2029 with \n\n.
+### Line break characters
+
+The next-line \x85, line-separator \u2028 and paragraph-separator \u2029 characters are no longer considered line-break characters. Within scalar values, this means that next-line characters will not be included in the white-space normalization. Using any of these outside scalar values is likely to result in errors during parsing. For a relatively robust solution, try replacing \x85 and \u2028 with \n and \u2029 with \n\n.
 
 libyaml still considers those characters as line breaks.
 ```
@@ -23,10 +25,25 @@ $doc0 = [
 ```
 
 
-1. Tag shorthands can no longer include any of the characters ,[]{}, but can include #. To work around this, either fix your tag names or use verbatim tags.
-1. Anchors can no longer include any of the characters ,[]{}.
-1. Inside double-quoted strings \/ is now a valid escape for the / character.
-1. No space is required after the colon in flow style if the key is quoted, e.g. {"key":value}.
+### Tag shorthands
+
+ Tag shorthands can no longer include any of the characters ,[]{}, but can include #. To work around this, either fix your tag names or use verbatim tags.
+
+### Anchors ✓
+
+ Anchors can no longer include any of the characters ,[]{}.
+
+libyaml doesn't allow those
+
+### Escaping / ✓
+
+Inside double-quoted strings \/ is now a valid escape for the / character.
+
+libyaml accepts that
+
+### Adjacent mapping values
+
+No space is required after the colon in flow style if the key is quoted, e.g. {"key":value}.
 1. The maximum key length of 1024 characters has been removed for flow mapping keys.
 1. Quoted content can include practically all Unicode characters.
 1. Documents in streams are now independent of each other, and no longer inherit preceding document directives if they do not define their own.
