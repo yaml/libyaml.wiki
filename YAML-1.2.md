@@ -62,7 +62,11 @@ Allowing more than 1024 characters only for flow mapping keys seems to be compli
 
 Quoted content can include practically all Unicode characters.
 
-### Documents in streams are now independent of each other, and no longer inherit preceding document directives if they do not define their own.
+### Independent documents ✓
+
+Documents in streams are now independent of each other, and no longer inherit preceding document directives if they do not define their own.
+
+libyaml was implemented with that behaviour already for 1.1, diverging from the spec.
 
 ### Document end marker before directive ❌
 
