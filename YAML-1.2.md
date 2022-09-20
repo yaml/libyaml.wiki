@@ -4,7 +4,7 @@
 
 From https://yaml.org/spec/1.2.2/ext/changes/
 
-### Line break characters ❌
+### 1. Line break characters ❌
 
 The next-line \x85, line-separator \u2028 and paragraph-separator \u2029 characters are no longer considered line-break characters. Within scalar values, this means that next-line characters will not be included in the white-space normalization. Using any of these outside scalar values is likely to result in errors during parsing. For a relatively robust solution, try replacing \x85 and \u2028 with \n and \u2029 with \n\n.
 
@@ -26,13 +26,13 @@ $doc0 = [
 
 ```
 
-### Tag shorthands ✓
+### 2. Tag shorthands ✓
 
  Tag shorthands can no longer include any of the characters ,[]{}, but can include #. To work around this, either fix your tag names or use verbatim tags.
 
 libyaml doesn't allow those
 
-### Anchors ✓
+### 3. Anchors ✓
 
  Anchors can no longer include any of the characters ,[]{}.
 
@@ -44,13 +44,13 @@ Inside double-quoted strings `\/` is now a valid escape for the `/` character.
 
 libyaml accepts that
 
-### Adjacent mapping values ✓
+### 4. Adjacent mapping values ✓
 
 No space is required after the colon in flow style if the key is quoted, e.g. {"key":value}.
 
 libyaml accepts that
 
-### 1024 Key limit ❌
+### 5. 1024 Key limit ❌
 
 The maximum key length of 1024 characters has been removed for flow mapping keys.
 
@@ -58,7 +58,7 @@ libyaml implements the concept of "simple keys" from YAML 1.1.
 
 Allowing more than 1024 characters only for flow mapping keys seems to be complicated, because the information on what kind of mapping we have doesn't seem to be available when checking the key. @perlpunk
 
-### Allowed unicode characters
+### 6. Allowed unicode characters
 
 Quoted content can include practically all Unicode characters.
 
@@ -68,7 +68,7 @@ Documents in streams are now independent of each other, and no longer inherit pr
 
 libyaml was implemented with that behaviour already for 1.1, diverging from the spec.
 
-### Document end marker before directive ❌
+### 7. Document end marker before directive ❌
 
 Explicit document-end marker is now always required before a directive.
 
