@@ -1,3 +1,5 @@
+# Status of libyaml regarding YAML 1.2
+
 ## Changes in version 1.2 (revision 1.2.0) (2009-07-21)
 
 From https://yaml.org/spec/1.2.2/ext/changes/
@@ -25,9 +27,11 @@ $doc0 = [
 ```
 
 
-### Tag shorthands
+### Tag shorthands ✓
 
  Tag shorthands can no longer include any of the characters ,[]{}, but can include #. To work around this, either fix your tag names or use verbatim tags.
+
+libyaml doesn't allow those
 
 ### Anchors ✓
 
@@ -35,16 +39,47 @@ $doc0 = [
 
 libyaml doesn't allow those
 
-### Escaping / ✓
+### Escaping forward slash / ✓
 
-Inside double-quoted strings \/ is now a valid escape for the / character.
+Inside double-quoted strings `\/` is now a valid escape for the `/` character.
 
 libyaml accepts that
 
-### Adjacent mapping values
+### Adjacent mapping values ✓
 
 No space is required after the colon in flow style if the key is quoted, e.g. {"key":value}.
-1. The maximum key length of 1024 characters has been removed for flow mapping keys.
-1. Quoted content can include practically all Unicode characters.
-1. Documents in streams are now independent of each other, and no longer inherit preceding document directives if they do not define their own.
-1. Explicit document-end marker is now always required before a directive.
+
+libyaml accepts that
+
+### The maximum key length of 1024 characters has been removed for flow mapping keys.
+
+libyaml implements the concept of "simple keys" from YAML 1.1.
+
+Allowing more than 1024 characters only for flow mapping keys seems to be complicated, because the information on what kind of mapping we have doesn't seem to be available when checking the key. @perlpunk
+
+### Quoted content can include practically all Unicode characters.
+
+### Documents in streams are now independent of each other, and no longer inherit preceding document directives if they do not define their own.
+
+### Explicit document-end marker is now always required before a directive. ❌
+
+libyaml allows to omit the marker
+```
+% echo '---
+- a
+%YAML 1.1
+---
+- b' | yamlpp-events -M YAML::PP::LibYAML
++STR
++DOC ---
++SEQ
+=VAL :a
+-SEQ
+-DOC
++DOC ---
++SEQ
+=VAL :b
+-SEQ
+-DOC
+-STR
+```
