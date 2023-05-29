@@ -95,3 +95,9 @@ libyaml allows to omit the marker
 -DOC
 -STR
 ```
+
+## Other cases where libyaml diverges from the (1.1 and 1.2) spec
+
+The original libyaml and pyyaml implementation for YAML 1.1 alraedy diverged from the spec in various cases.
+Here you can find a list:
+https://github.com/yaml/pyyaml/wiki/Testsuite---Failing-cases
